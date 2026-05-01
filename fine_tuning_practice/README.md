@@ -69,7 +69,7 @@ Model load time: 12.45 seconds. Inference speed: ~10.6 tokens/sec.
 
 ## The Runs
 
-??? training runs, each one addressing a problem discovered in the previous one.
+5 training runs, each one addressing a problem discovered in the previous one.
 
 **Run 01**
 8 hardcoded training examples inside the script itself. 10 epochs.
