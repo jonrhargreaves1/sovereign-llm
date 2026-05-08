@@ -358,3 +358,22 @@ override that prior on a few hundred examples. The base model wins.
 
 - Version training data from the start. It is impossible to
   reconstruct exactly what data was used for each run retroactively.
+
+## Conclusion
+
+This first set of fine tuning consisted of five runs evolved using progressively more data, better tokenization, different prompt
+formats, different data generation approaches. The loss curve improved every
+single run. The adapter loaded and ran correctly every single run. The
+pipeline seemed to be effective.
+
+The goal was never achieved. The model did not reliably produce the
+ANSWER/CONFIDENCE/SOURCE format without being explicitly told to. It is suspected that this is
+not a failure of the tooling, but instead a failure of task selection. The base
+model has seen billions of tokens of questions and answers. It knows exactly
+how to answer a question about Japan or firewalls. A LoRA adapter with 9
+million trainable parameters cannot override 3.2 billion frozen ones on a task the
+base model already knows how to do. That lesson was worth learning here rather than on something that matters.
+
+The pipeline built here carries forward unchanged. The scripts, the data
+generation approach, the training loop, the adapter structure — all of it
+applies directly to what comes next.
